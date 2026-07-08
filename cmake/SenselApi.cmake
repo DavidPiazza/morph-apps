@@ -14,7 +14,7 @@ endif()
 
 if(NOT SENSEL_API_DIR)
     foreach(candidate
-            "${CMAKE_CURRENT_LIST_DIR}/../../morph-cataret"
+            "${CMAKE_CURRENT_LIST_DIR}/../../sensel-api-cpp"
             "${CMAKE_CURRENT_LIST_DIR}/../../sensel-api")
         if(EXISTS "${candidate}/CMakeLists.txt")
             get_filename_component(candidate_real "${candidate}" REALPATH)
@@ -30,7 +30,7 @@ else()
     include(FetchContent)
     set(SENSEL_API_GIT_REPOSITORY "https://github.com/DavidPiazza/sensel-api.git"
         CACHE STRING "Git repository for sensel-api")
-    set(SENSEL_API_GIT_TAG "morph-cataret"
+    set(SENSEL_API_GIT_TAG "cpp-bindings"
         CACHE STRING "Git ref for sensel-api")
     FetchContent_Declare(sensel_api
         GIT_REPOSITORY "${SENSEL_API_GIT_REPOSITORY}"
